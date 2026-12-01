@@ -1,74 +1,53 @@
-# Welcome to your Lovable project
+# Infinity Dreamscapes
 
-## Project info
+A text-to-image generation platform. Users describe an image, optionally pick a style, and receive a generated image. Generation is metered with a credit system, and credits can be bought through a Stripe checkout running in test mode.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
 
-## How can I edit this code?
+- Text-to-image generation with optional style presets
+- User authentication and a personal image gallery
+- Credit-based usage, with three purchasable tiers (Stripe test mode)
+- Admin pages for users, generated images and payments
+- Responsive interface built from accessible UI components
 
-There are several ways of editing your application.
+## Architecture
 
-**Use Lovable**
+```
+React + TypeScript (Vite)
+        │
+        ├── Supabase Auth / PostgreSQL  ── users, credits, images
+        │
+        └── Supabase Edge Functions (Deno)
+              ├── generate-image   → Hugging Face Inference API (Stable Diffusion v1.5)
+              ├── create-checkout  → Stripe Checkout (test mode)
+              └── stripe-webhook   → adds credits after successful payment
+```
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+The Hugging Face key and Stripe secrets live only in Supabase secrets. They never reach the browser.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech stack
 
-**Use your preferred IDE**
+- **Front end:** React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query
+- **Back end:** Supabase (Auth, PostgreSQL, Edge Functions)
+- **AI:** Stable Diffusion v1.5 via the Hugging Face Inference API
+- **Payments:** Stripe Checkout and webhooks (test mode)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Getting started
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/Jiya9115/infinity-dreamscapes-main.git
+cd infinity-dreamscapes-main
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Set these as Supabase secrets for the Edge Functions: `HF_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Notes
 
-**Use GitHub Codespaces**
+- The front end was scaffolded with Lovable and then extended.
+- Payments run in Stripe test mode; no real charges are made.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Author
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
-# infinity-dreamscapes-main
+Jiya Unadkat · [Portfolio](https://myportfolio-seven-ebon-40.vercel.app) · [LinkedIn](https://www.linkedin.com/in/jiya-unadkat-55647931a/)
